@@ -1,0 +1,90 @@
+/* Trends Engineering & Construction - overrides on top of the Builtex template
+   (1) glass pill header   (2) clients/vendors logo grid
+   Brand colours live in :root of custom.css (--accent-color / --primary-color). */
+
+/* ---------- Header: floating glass pill ---------- */
+.main-header{ top: 22px; }
+header.main-header .header-sticky{ border-bottom: 0; background: transparent; }
+header.main-header .header-sticky.active{ background: transparent; top: 14px; }
+.navbar{ padding: 0; }
+.navbar > .container{
+	max-width: min(1180px, calc(100% - 40px));
+	padding: 10px 14px 10px 24px;
+	border-radius: 60px;
+	border: 1px solid rgba(255,255,255,.38);
+	background: linear-gradient(100deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.14) 38%, rgba(27,30,36,.52) 100%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	backdrop-filter: blur(16px) saturate(140%);
+	box-shadow: 0 10px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.navbar-brand .brand-logo{ height: 46px; width: auto; max-width: 190px; object-fit: contain; display: block; background: #fff; border-radius: 12px; padding: 4px 10px; }
+.main-menu .nav-menu-wrapper{ text-align: right; margin: 0 18px 0 0; }
+.main-menu ul li{ margin: 0 4px; }
+.main-menu ul li a{ font-size: 15px; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.main-menu ul li a.active-link{ color: var(--accent-color); }
+.main-menu ul ul{ border-radius: 14px; width: 270px; }
+.main-menu ul ul li a{ text-shadow: none; }
+.header-btn .header-phone-btn{ border-radius: 50px; padding: 14px 24px; white-space: nowrap; }
+.header-btn .header-phone-btn::before{ display: none; }
+.header-btn .header-phone-btn .header-phone-icon{ width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; }
+
+@media only screen and (max-width: 991px){
+	.main-header{ top: 12px; }
+	.navbar > .container{ padding: 8px 14px; border-radius: 40px; }
+	.navbar-brand .brand-logo{ height: 38px; }
+	.main-menu .nav-menu-wrapper{ text-align: left; }
+}
+
+/* ---------- Clients / vendors ---------- */
+.trends-clients{ padding: 100px 0; }
+.trends-logo-grid{
+	display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.trends-logo-grid-vendors{ grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.trends-logo-item{
+	background: #fff; border: 1px solid var(--divider-color); border-radius: 20px;
+	height: 140px; padding: 22px; display: flex; align-items: center; justify-content: center;
+	transition: all .3s ease-in-out;
+}
+.trends-logo-grid-vendors .trends-logo-item{ height: 110px; padding: 16px; }
+.trends-logo-item img{ max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1); opacity: .85; transition: all .3s ease-in-out; }
+.trends-logo-item:hover{ border-color: var(--accent-color); transform: translateY(-4px); }
+.trends-logo-item:hover img{ filter: none; opacity: 1; }
+.trends-vendors-head{ margin-top: 80px; }
+.footer-brand-logo{ background: #fff; border-radius: 12px; padding: 6px 12px; height: 54px; width: auto; }
+.section-footer-text small{ opacity: .75; font-size: 13px; }
+
+@media only screen and (max-width: 991px){
+	.trends-clients{ padding: 50px 0; }
+	.trends-logo-grid{ grid-template-columns: repeat(2, 1fr); gap: 14px; }
+	.trends-logo-grid-vendors{ grid-template-columns: repeat(2, 1fr); }
+	.trends-logo-item{ height: 110px; }
+	.trends-vendors-head{ margin-top: 40px; }
+}
+
+/* inner Services page: plain light background (home page uses the dark/light split) */
+.our-services.trends-inner{ background: var(--bg-color); }
+
+/* ---------- Inter font bundled locally (no Google Fonts needed) ---------- */
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:100 400; font-display:swap; src:url("../fonts/Inter-Regular.woff") format("woff"); }
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:500; font-display:swap; src:url("../fonts/Inter-Medium.woff") format("woff"); }
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:600; font-display:swap; src:url("../fonts/Inter-SemiBold.woff") format("woff"); }
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:700; font-display:swap; src:url("../fonts/Inter-Bold.woff") format("woff"); }
+@font-face{ font-family:"Inter"; font-style:normal; font-weight:800 900; font-display:swap; src:url("../fonts/Inter-ExtraBold.woff") format("woff"); }
+
+/* ---------- Compact footer ---------- */
+.main-footer{ padding: 30px 0 0; }
+.footer-header{ margin-bottom: 30px; padding-bottom: 22px; }
+.footer-brand-logo{ height: 44px; }
+.footer-links-box{ gap: 24px; }
+.footer-links h2{ font-size: 18px; margin-bottom: 14px; }
+.footer-links ul li{ margin-bottom: 8px; }
+.footer-links-box .footer-contact-box ul li{ font-size: 16px; margin-bottom: 12px; }
+.footer-newsletter-box p{ margin-top: 10px; }
+.footer-copyright{ padding: 16px 0; margin-top: 28px; }
+.footer-copyright p{ font-size: 14px; }
+@media only screen and (max-width: 991px){
+	.main-footer{ padding: 24px 0 0; }
+	.footer-header{ margin-bottom: 24px; padding-bottom: 18px; }
+	.footer-copyright{ padding: 14px 0; margin-top: 20px; }
+}
