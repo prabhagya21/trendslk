@@ -116,3 +116,26 @@ h1, h2, h3, h4, h5, h6,
 .hero-content h1, .page-header-box h1,
 .btn-default{ font-family: var(--heading-font); }
 .btn-default{ letter-spacing: .01em; }
+
+/* ---------- Footer: description above the contact numbers (2 lines) ---------- */
+.footer-contact-box .footer-about{
+	max-width: 340px;
+	margin: 0 0 18px;
+	font-size: 14px;
+	line-height: 1.55;
+	color: #fff;
+	opacity: 1;
+}
+
+/* ---------- Our Services / Our Projects: same solid black as footer ---------- */
+.our-project.dark-section,
+.our-services.dark-section{ background-color: #000; }
+.our-services.dark-section{
+	background: linear-gradient(180deg, #000 57%, var(--bg-color) 43%);
+}
+
+/* ---------- "Liking what you've seen so far?" section: black ---------- */
+.intro-video.dark-section{ background-color: #000; }
+.intro-video::before{
+	background: linear-gradient(90deg, #000 0.01%, rgba(0,0,0,.65) 44.76%, rgba(0,0,0,0) 59.95%);
+}
