@@ -47,9 +47,9 @@ header.main-header .header-sticky.active{ background: transparent; top: 14px; }
 	transition: all .3s ease-in-out;
 }
 .trends-logo-grid-vendors .trends-logo-item{ height: 110px; padding: 16px; }
-.trends-logo-item img{ max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1); opacity: .85; transition: all .3s ease-in-out; }
+.trends-logo-item img{ max-width: 100%; max-height: 100%; object-fit: contain; filter: none; opacity: 1; transition: all .3s ease-in-out; }
 .trends-logo-item:hover{ border-color: var(--accent-color); transform: translateY(-4px); }
-.trends-logo-item:hover img{ filter: none; opacity: 1; }
+.trends-logo-item:hover img{ filter: none; opacity: 1; transform: scale(1.04); }
 .trends-vendors-head{ margin-top: 80px; }
 .footer-brand-logo{ background: #fff; border-radius: 12px; padding: 6px 12px; height: 54px; width: auto; }
 .section-footer-text small{ opacity: .75; font-size: 13px; }
