@@ -5,10 +5,10 @@
    (4) Removal of all button arrows
    (5) Clients/vendors logo grid & compact footer */
 
-/* ---------- 1. Unified Typography (Hero & Image Font Across Whole Site) ---------- */
+/* ---------- 1. Unified Typography (Atlantis Averta PE / Figtree Font Across Whole Site) ---------- */
 :root{
-	--default-font: "Lato", "Avenir Next", "Avenir", "Inter", sans-serif;
-	--heading-font: "Lato", "Avenir Next", "Avenir", "Inter", sans-serif;
+	--default-font: "Averta PE", "Averta", "Figtree", "Inter", sans-serif;
+	--heading-font: "Averta PE", "Averta", "Figtree", "Inter", sans-serif;
 }
 
 /* ---------- Inter font bundled locally as fallback ---------- */
@@ -140,9 +140,9 @@ h1, h2, h3, h4, h5, h6,
 header.main-header .header-sticky{
 	position: relative;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-	background: linear-gradient(180deg, rgba(10, 14, 20, 0.90) 0%, rgba(10, 14, 20, 0.68) 70%, rgba(10, 14, 20, 0.35) 100%);
-	-webkit-backdrop-filter: blur(12px) saturate(135%);
-	backdrop-filter: blur(12px) saturate(135%);
+	background: linear-gradient(180deg, rgba(10, 14, 20, 0.56) 0%, rgba(10, 14, 20, 0.28) 70%, rgba(10, 14, 20, 0) 100%);
+	-webkit-backdrop-filter: blur(10px) saturate(135%);
+	backdrop-filter: blur(10px) saturate(135%);
 	transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
 
@@ -151,15 +151,57 @@ header.main-header .header-sticky::before{
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
-	background: radial-gradient(ellipse 34% 110% at 50% 20%, rgba(150, 185, 210, 0.22), rgba(150, 185, 210, 0) 72%);
+	background: radial-gradient(ellipse 34% 110% at 50% 20%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 72%);
 }
 
 header.main-header .header-sticky.trends-header-scrolled,
 header.main-header .header-sticky.active{
 	top: 0 !important;
-	background: rgba(10, 14, 20, 0.86);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+	background: rgba(255, 255, 255, 0.78);
+	-webkit-backdrop-filter: blur(22px) saturate(165%);
+	backdrop-filter: blur(22px) saturate(165%);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+}
+
+header.main-header .header-sticky.trends-header-scrolled::before,
+header.main-header .header-sticky.active::before{
+	opacity: 0;
+}
+
+.trends-logo-dark{
+	display: none !important;
+}
+
+header.main-header .header-sticky.trends-header-scrolled .trends-logo-light,
+header.main-header .header-sticky.active .trends-logo-light{
+	display: none !important;
+}
+
+header.main-header .header-sticky.trends-header-scrolled .trends-logo-dark,
+header.main-header .header-sticky.active .trends-logo-dark{
+	display: block !important;
+}
+
+header.main-header .header-sticky.trends-header-scrolled .trends-menu-line,
+header.main-header .header-sticky.active .trends-menu-line{
+	background: #1B1E24;
+}
+
+header.main-header .header-sticky.trends-header-scrolled .trends-header-cta,
+header.main-header .header-sticky.active .trends-header-cta{
+	color: #1B1E24;
+	border-color: rgba(27, 30, 36, 0.45);
+	background: rgba(255, 255, 255, 0.40);
+}
+
+header.main-header .header-sticky.trends-header-scrolled .trends-header-cta:hover,
+header.main-header .header-sticky.trends-header-scrolled .trends-header-cta:focus,
+header.main-header .header-sticky.active .trends-header-cta:hover,
+header.main-header .header-sticky.active .trends-header-cta:focus{
+	background: #1B1E24;
+	color: #ffffff;
+	border-color: #1B1E24;
 }
 
 .trends-navbar-inner{
@@ -292,14 +334,14 @@ header.main-header .header-sticky.active{
 	}
 }
 
-/* ---------- 4. Glassy Collapsible Side Navigation Drawer ---------- */
+/* ---------- 4. White Frosted-Glass Collapsible Side Navigation Drawer ---------- */
 .trends-drawer-backdrop{
 	position: fixed;
 	inset: 0;
 	z-index: 980;
-	background: rgba(6, 9, 14, 0.48);
-	-webkit-backdrop-filter: blur(6px);
-	backdrop-filter: blur(6px);
+	background: rgba(255, 255, 255, 0.16);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
 	opacity: 0;
 	visibility: hidden;
 	transition: opacity .38s ease, visibility .38s ease;
@@ -322,12 +364,12 @@ header.main-header .header-sticky.active{
 	justify-content: space-between;
 	padding: 26px 30px 30px;
 	overflow-y: auto;
-	color: #ffffff;
-	background: linear-gradient(155deg, rgba(24, 30, 42, 0.72) 0%, rgba(10, 14, 22, 0.56) 100%);
-	-webkit-backdrop-filter: blur(28px) saturate(165%);
-	backdrop-filter: blur(28px) saturate(165%);
-	border-right: 1px solid rgba(255, 255, 255, 0.20);
-	box-shadow: 20px 0 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+	color: #1B1E24;
+	background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(245, 248, 252, 0.68) 100%);
+	-webkit-backdrop-filter: blur(28px) saturate(180%);
+	backdrop-filter: blur(28px) saturate(180%);
+	border-right: 1px solid rgba(255, 255, 255, 0.78);
+	box-shadow: 20px 0 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 	transform: translateX(-100%);
 	transition: transform .42s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -342,11 +384,11 @@ header.main-header .header-sticky.active{
 	justify-content: space-between;
 	padding-bottom: 20px;
 	margin-bottom: 18px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+	border-bottom: 1px solid rgba(27, 30, 36, 0.10);
 }
 
 .trends-drawer-logo{
-	height: 36px;
+	height: 38px;
 	width: auto;
 	object-fit: contain;
 }
@@ -355,11 +397,11 @@ header.main-header .header-sticky.active{
 	position: relative;
 	width: 38px;
 	height: 38px;
-	border: 1px solid rgba(255, 255, 255, 0.24);
-	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(27, 30, 36, 0.16);
+	background: rgba(255, 255, 255, 0.60);
 	-webkit-backdrop-filter: blur(10px);
 	backdrop-filter: blur(10px);
-	color: #ffffff;
+	color: #1B1E24;
 	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
@@ -373,15 +415,21 @@ header.main-header .header-sticky.active{
 	position: absolute;
 	width: 16px;
 	height: 1.5px;
-	background: #ffffff;
+	background: #1B1E24;
+	transition: background .25s ease;
 }
 
 .trends-drawer-close::before{ transform: rotate(45deg); }
 .trends-drawer-close::after{ transform: rotate(-45deg); }
 
 .trends-drawer-close:hover{
-	background: rgba(255, 255, 255, 0.18);
-	border-color: rgba(255, 255, 255, 0.55);
+	background: #1B1E24;
+	border-color: #1B1E24;
+}
+
+.trends-drawer-close:hover::before,
+.trends-drawer-close:hover::after{
+	background: #ffffff;
 }
 
 .trends-drawer-nav{
@@ -391,7 +439,7 @@ header.main-header .header-sticky.active{
 }
 
 .trends-drawer-item{
-	border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+	border-bottom: 1px solid rgba(27, 30, 36, 0.08);
 }
 
 .trends-drawer-row{
@@ -404,44 +452,45 @@ header.main-header .header-sticky.active{
 	display: block;
 	flex: 1;
 	padding: 15px 4px;
-	color: rgba(255, 255, 255, 0.90);
+	color: rgba(27, 30, 36, 0.88);
 	font-size: 18px;
-	font-weight: 300;
-	letter-spacing: 0.04em;
+	font-weight: 400;
+	letter-spacing: 0.03em;
 	text-decoration: none;
 	transition: color .25s ease, padding-left .25s ease;
 }
 
 .trends-drawer-link:hover,
 .trends-drawer-link.active-link{
-	color: #ffffff;
+	color: #000000;
 	padding-left: 8px;
 }
 
 .trends-drawer-link.active-link{
-	font-weight: 400;
+	font-weight: 600;
 	color: var(--accent-color);
 }
 
 .trends-collapse-btn{
 	width: 36px;
 	height: 36px;
-	border: 1px solid rgba(255, 255, 255, 0.18);
-	background: rgba(255, 255, 255, 0.06);
-	color: #ffffff;
+	border: 1px solid rgba(27, 30, 36, 0.16);
+	background: rgba(255, 255, 255, 0.62);
+	color: #1B1E24;
 	font-size: 18px;
-	font-weight: 300;
+	font-weight: 400;
 	line-height: 1;
 	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	transition: background .25s ease, border-color .25s ease;
+	transition: background .25s ease, border-color .25s ease, color .25s ease;
 }
 
 .trends-collapse-btn:hover{
-	background: rgba(255, 255, 255, 0.16);
-	border-color: rgba(255, 255, 255, 0.45);
+	background: #1B1E24;
+	border-color: #1B1E24;
+	color: #ffffff;
 }
 
 .trends-drawer-collapse{
@@ -469,39 +518,40 @@ header.main-header .header-sticky.active{
 	display: block;
 	padding: 8px 10px;
 	font-size: 14px;
-	font-weight: 300;
-	letter-spacing: 0.03em;
-	color: rgba(255, 255, 255, 0.74);
+	font-weight: 400;
+	letter-spacing: 0.02em;
+	color: rgba(27, 30, 36, 0.78);
 	text-decoration: none;
-	border-left: 1px solid rgba(255, 255, 255, 0.16);
+	border-left: 1px solid rgba(27, 30, 36, 0.16);
 	transition: color .2s ease, border-color .2s ease, padding-left .2s ease;
 }
 
 .trends-drawer-sublist li a:hover{
-	color: #ffffff;
-	border-left-color: #ffffff;
+	color: #000000;
+	border-left-color: var(--accent-color);
 	padding-left: 14px;
 }
 
 .trends-drawer-footer{
 	margin-top: 26px;
 	padding: 18px 20px;
-	background: rgba(255, 255, 255, 0.06);
-	border: 1px solid rgba(255, 255, 255, 0.14);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
+	background: rgba(255, 255, 255, 0.56);
+	border: 1px solid rgba(255, 255, 255, 0.88);
+	box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
 }
 
 .trends-drawer-meta{
 	font-size: 13px;
-	font-weight: 300;
+	font-weight: 400;
 	line-height: 1.7;
-	color: rgba(255, 255, 255, 0.80);
+	color: rgba(27, 30, 36, 0.76);
 	margin-bottom: 14px;
 }
 
 .trends-drawer-meta a{
-	color: #ffffff;
+	color: #1B1E24;
 	text-decoration: none;
 	display: block;
 }
@@ -516,19 +566,21 @@ header.main-header .header-sticky.active{
 	justify-content: center;
 	width: 100%;
 	height: 40px;
-	border: 1px solid rgba(255, 255, 255, 0.65);
-	background: rgba(255, 255, 255, 0.05);
-	color: #ffffff;
+	border: 1px solid rgba(27, 30, 36, 0.55);
+	background: rgba(255, 255, 255, 0.45);
+	color: #1B1E24;
 	font-size: 13px;
+	font-weight: 500;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	text-decoration: none;
-	transition: background .25s ease, color .25s ease;
+	transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
 
 .trends-drawer-cta:hover{
-	background: #ffffff;
-	color: #10141c;
+	background: #1B1E24;
+	color: #ffffff;
+	border-color: #1B1E24;
 }
 
 body.trends-drawer-open{
@@ -576,8 +628,8 @@ body.trends-drawer-open{
 	position: absolute;
 	inset: 0;
 	background:
-		radial-gradient(ellipse 68% 58% at 50% 50%, rgba(8, 12, 18, 0.36) 0%, rgba(8, 12, 18, 0.62) 100%),
-		linear-gradient(180deg, rgba(6, 10, 16, 0.56) 0%, rgba(6, 10, 16, 0.24) 45%, rgba(6, 10, 16, 0.68) 100%);
+		radial-gradient(ellipse 70% 60% at 50% 50%, rgba(8, 12, 18, 0.16) 0%, rgba(8, 12, 18, 0.34) 100%),
+		linear-gradient(180deg, rgba(6, 10, 16, 0.28) 0%, rgba(6, 10, 16, 0.10) 45%, rgba(6, 10, 16, 0.36) 100%);
 }
 
 .trends-service-content{
