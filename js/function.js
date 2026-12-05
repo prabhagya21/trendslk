@@ -6,36 +6,73 @@
 
 	/* SmoothScroll */
 	const lenis = new Lenis({ autoRaf: true, wheelMultiplier: 1.5, touchMultiplier: 1.5 });
+	if (typeof ScrollTrigger !== 'undefined') {
+		lenis.on('scroll', ScrollTrigger.update);
+	}
 
 	/* Preloader Effect */
 	$window.on('load', function(){
 		$(".preloader").fadeOut(600);
+		if (typeof ScrollTrigger !== 'undefined') {
+			ScrollTrigger.refresh();
+		}
 	});
 
-	/* Sticky Header */	
-	if($('.active-sticky-header').length){
-		$window.on('resize', function(){
-			setHeaderHeight();
+	/* Header scroll backdrop state */
+	function syncHeaderScrollState() {
+		var scrolled = $window.scrollTop() > 36;
+		$("header.main-header .header-sticky").toggleClass("trends-header-scrolled", scrolled);
+	}
+	syncHeaderScrollState();
+	$window.on("scroll", syncHeaderScrollState);
+
+	/* Glassy Collapsible Side Navigation Drawer */
+	(function initSideDrawer() {
+		var $trigger = $('#trendsMenuTrigger');
+		var $drawer = $('#trendsSideDrawer');
+		var $backdrop = $('#trendsDrawerBackdrop');
+		var $closeBtn = $('#trendsDrawerClose');
+		if (!$trigger.length || !$drawer.length) return;
+
+		function setDrawerState(open) {
+			$drawer.toggleClass('is-open', open).attr('aria-hidden', open ? 'false' : 'true');
+			$backdrop.toggleClass('is-open', open);
+			$trigger.attr('aria-expanded', open ? 'true' : 'false');
+			$body.toggleClass('trends-drawer-open', open);
+			if (open) {
+				lenis.stop();
+			} else {
+				lenis.start();
+			}
+		}
+
+		$trigger.on('click', function () {
+			setDrawerState(!$drawer.hasClass('is-open'));
+		});
+		$closeBtn.on('click', function () {
+			setDrawerState(false);
+		});
+		$backdrop.on('click', function () {
+			setDrawerState(false);
+		});
+		$(document).on('keydown', function (e) {
+			if (e.key === 'Escape' && $drawer.hasClass('is-open')) {
+				setDrawerState(false);
+			}
 		});
 
-		function setHeaderHeight(){
-	 		$("header.active-sticky-header").css("height", $('header.active-sticky-header .header-sticky').outerHeight());
-		}	
-	
-		$window.on("scroll", function() {
-			var fromTop = $(window).scrollTop();
-			setHeaderHeight();
-			var headerHeight = $('header.active-sticky-header .header-sticky').outerHeight()
-			$("header.active-sticky-header .header-sticky").toggleClass("hide", (fromTop > headerHeight + 100));
-			$("header.active-sticky-header .header-sticky").toggleClass("active", (fromTop > 600));
+		/* Collapsible Services Accordion inside Glassy Drawer */
+		$('#trendsServicesCollapseBtn').on('click', function () {
+			var $btn = $(this);
+			var $panel = $('#trendsServicesSublist');
+			var expanded = $panel.toggleClass('is-expanded').hasClass('is-expanded');
+			$btn.attr('aria-expanded', expanded ? 'true' : 'false').text(expanded ? '−' : '+');
 		});
-	}	
-	
-	/* Slick Menu JS */
-	$('#menu').slicknav({
-		label : '',
-		prependTo : '.responsive-menu'
-	});
+
+		$drawer.find('a').on('click', function () {
+			setDrawerState(false);
+		});
+	})();
 
 	if($("a[href='#top']").length){
 		$(document).on("click", "a[href='#top']", function() {
@@ -251,9 +288,17 @@
 	if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
             initHeadingAnimation();
+            if (typeof ScrollTrigger !== 'undefined') {
+                ScrollTrigger.refresh();
+            }
         });
     } else {
-        window.addEventListener("load", initHeadingAnimation);
+        window.addEventListener("load", function () {
+            initHeadingAnimation();
+            if (typeof ScrollTrigger !== 'undefined') {
+                ScrollTrigger.refresh();
+            }
+        });
     }
 
 	
@@ -344,5 +389,128 @@
 			fixedContentPos: true
 		});
 	}
+
+	/* Scroll-Animated Full-Screen Services Showcase (Scroll Down & Scroll Up One-by-One) */
+	(function initServicesShowcase() {
+		var showcase = document.querySelector('.trends-services-showcase');
+		var stage = document.querySelector('.trends-services-stage');
+		if (!showcase || !stage || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+		gsap.registerPlugin(ScrollTrigger);
+
+		var slides = gsap.utils.toArray('.trends-service-slide', stage);
+		if (slides.length < 2) return;
+
+		var railThumb = stage.querySelector('.trends-rail-thumb');
+		var railTrack = stage.querySelector('.trends-rail-track');
+		var counterEl = stage.querySelector('.trends-rail-counter');
+		var prevBtn = stage.querySelector('.trends-rail-btn[data-dir="prev"]');
+		var nextBtn = stage.querySelector('.trends-rail-btn[data-dir="next"]');
+		var currentIndex = 0;
+
+		function pad2(n) {
+			return n < 10 ? '0' + n : String(n);
+		}
+
+		function updateRail(progress) {
+			var clamped = Math.max(0, Math.min(1, progress));
+			var idx = Math.round(clamped * (slides.length - 1));
+			currentIndex = idx;
+
+			if (railTrack && railThumb) {
+				var trackH = railTrack.clientHeight || 150;
+				var thumbH = Math.max(22, Math.round(trackH / slides.length));
+				railThumb.style.height = thumbH + 'px';
+				railThumb.style.transform = 'translateY(' + (clamped * (trackH - thumbH)) + 'px)';
+			}
+			if (counterEl) {
+				counterEl.textContent = pad2(idx + 1) + ' / ' + pad2(slides.length);
+			}
+			if (prevBtn) prevBtn.disabled = idx <= 0;
+			if (nextBtn) nextBtn.disabled = idx >= slides.length - 1;
+		}
+
+		// Initial slide setup
+		slides.forEach(function (slide, idx) {
+			var bg = slide.querySelector('.trends-service-bg');
+			var textEls = slide.querySelectorAll('.trends-service-eyebrow, .trends-service-title, .trends-service-desc, .trends-service-cta');
+			gsap.set(slide, { zIndex: idx + 1 });
+
+			if (idx === 0) {
+				gsap.set(slide, { yPercent: 0, autoAlpha: 1 });
+				if (bg) gsap.set(bg, { scale: 1, yPercent: 0 });
+				gsap.set(textEls, { y: 0, autoAlpha: 1 });
+			} else {
+				gsap.set(slide, { yPercent: 100, autoAlpha: 1 });
+				if (bg) gsap.set(bg, { scale: 1.09, yPercent: 0 });
+				gsap.set(textEls, { y: 32, autoAlpha: 0 });
+			}
+		});
+
+		updateRail(0);
+
+		var tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: showcase,
+				start: 'top top',
+				end: function () {
+					return '+=' + ((slides.length - 1) * Math.round(window.innerHeight * 0.92));
+				},
+				pin: stage,
+				scrub: 0.7,
+				anticipatePin: 1,
+				invalidateOnRefresh: true,
+				snap: {
+					snapTo: 1 / (slides.length - 1),
+					duration: { min: 0.25, max: 0.55 },
+					delay: 0.06,
+					ease: 'power2.inOut'
+				},
+				onUpdate: function (self) {
+					updateRail(self.progress);
+				}
+			}
+		});
+
+		for (var i = 0; i < slides.length - 1; i++) {
+			var currSlide = slides[i];
+			var nextSlide = slides[i + 1];
+			var currBg = currSlide.querySelector('.trends-service-bg');
+			var nextBg = nextSlide.querySelector('.trends-service-bg');
+			var currText = currSlide.querySelectorAll('.trends-service-eyebrow, .trends-service-title, .trends-service-desc, .trends-service-cta');
+			var nextText = nextSlide.querySelectorAll('.trends-service-eyebrow, .trends-service-title, .trends-service-desc, .trends-service-cta');
+			var stepLabel = 'slide-' + (i + 1);
+
+			tl.addLabel(stepLabel)
+				.to(currText, { y: -26, autoAlpha: 0, stagger: 0.04, duration: 0.45, ease: 'power2.in' }, stepLabel)
+				.to(currSlide, { yPercent: -18, duration: 1, ease: 'power2.inOut' }, stepLabel)
+				.to(currBg, { scale: 1.06, duration: 1, ease: 'power2.inOut' }, stepLabel)
+				.fromTo(nextSlide, { yPercent: 100 }, { yPercent: 0, duration: 1, ease: 'power2.inOut' }, stepLabel)
+				.fromTo(nextBg, { scale: 1.09 }, { scale: 1, duration: 1.05, ease: 'power2.out' }, stepLabel)
+				.fromTo(nextText, { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.07, duration: 0.55, ease: 'power3.out' }, stepLabel + '+=0.42');
+		}
+
+		function scrollToSlide(targetIdx) {
+			var st = tl.scrollTrigger;
+			if (!st) return;
+			var clampedIdx = Math.max(0, Math.min(slides.length - 1, targetIdx));
+			var targetProgress = clampedIdx / (slides.length - 1);
+			var targetY = st.start + targetProgress * (st.end - st.start);
+			lenis.scrollTo(targetY, { duration: 0.9 });
+		}
+
+		if (prevBtn) {
+			prevBtn.addEventListener('click', function () {
+				scrollToSlide(currentIndex - 1);
+			});
+		}
+		if (nextBtn) {
+			nextBtn.addEventListener('click', function () {
+				scrollToSlide(currentIndex + 1);
+			});
+		}
+
+		ScrollTrigger.refresh();
+	})();
 	
 })(jQuery);

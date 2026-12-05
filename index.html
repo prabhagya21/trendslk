@@ -16,7 +16,7 @@
 	<link rel="shortcut icon" type="image/x-icon" href="https://trendslk.com/wp-content/uploads/2020/04/cropped-favicon-270x270.png">
     <!-- Google Fonts Css-->
 	<!-- Bootstrap Css -->
-	<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 	<link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
 	<!-- SlickNav Css -->
 	<link href="css/slicknav.min.css" rel="stylesheet">
@@ -49,53 +49,75 @@
     <!-- Header Start -->
     <header class="main-header">
         <div class="header-sticky">
-            <nav class="navbar navbar-expand-lg">
-                <div class="container">
-                    <!-- Logo Start -->
-                    <a class="navbar-brand" href="index.html">
-                        <img src="images/logo.png" alt="Trends Engineering &amp; Construction" class="brand-logo">
-                    </a>
-                    <!-- Logo End -->
-
-                    <!-- Main Menu Start -->
-                    <div class="collapse navbar-collapse main-menu">
-                        <div class="nav-menu-wrapper">
-                            <ul class="navbar-nav mr-auto" id="menu">
-                                <li class="nav-item"><a class="nav-link active-link" href="index.html">Home</a></li>
-                                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
-                                <li class="nav-item submenu"><a class="nav-link" href="services.html">Services</a>
-                                    <ul>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#commercial-construction">Commercial Construction</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#residential-construction">Residential Construction</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#architectural-services">Architectural Services</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#interior-design">Interior Design</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#renovation">Renovation</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#landscaping">Landscaping &amp; Exterior Design</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#aluminum-fabrication">Aluminum Fabrication</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#3d-rendering">3D Rendering</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="services.html#turnkey-projects">Turnkey Projects</a></li>
-                                    </ul>
-                                </li>
-                                <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
-                            </ul>
-                        </div>
-
-                        <!-- Header Btn Start -->
-                        <div class="header-btn">
-                            <a href="tel:+94772001988" class="btn-default btn-highlighted header-phone-btn"><img src="images/icon-phone-white.svg" alt="" class="header-phone-icon"> +94 772 001 988</a>
-                        </div>
-                        <!-- Header Btn End -->
+            <nav class="trends-navbar" aria-label="Primary Navigation">
+                <div class="trends-navbar-inner">
+                    <div class="trends-nav-left">
+                        <button type="button" class="trends-menu-trigger" id="trendsMenuTrigger" aria-label="Open Navigation Menu" aria-controls="trendsSideDrawer" aria-expanded="false">
+                            <span class="trends-menu-line"></span>
+                            <span class="trends-menu-line"></span>
+                        </button>
                     </div>
-                    <!-- Main Menu End -->
-                    <div class="navbar-toggle"></div>
+                    <div class="trends-nav-center">
+                        <a class="trends-brand-link" href="index.html">
+                            <img src="images/logo-white.png" alt="Trends Engineering &amp; Construction" class="trends-brand-logo">
+                        </a>
+                    </div>
+                    <div class="trends-nav-right">
+                        <a href="contact.html" class="trends-header-cta">Get A Quote</a>
+                    </div>
                 </div>
             </nav>
-            <div class="responsive-menu"></div>
         </div>
     </header>
     <!-- Header End -->
+
+    <!-- Glassy Collapsible Side Navigation Drawer Start -->
+    <div class="trends-drawer-backdrop" id="trendsDrawerBackdrop"></div>
+    <aside class="trends-side-drawer" id="trendsSideDrawer" aria-hidden="true" aria-label="Site Navigation Drawer">
+        <div class="trends-drawer-body">
+            <div class="trends-drawer-top">
+                <a href="index.html" class="trends-brand-link">
+                    <img src="images/logo-white.png" alt="Trends Engineering &amp; Construction" class="trends-drawer-logo">
+                </a>
+                <button type="button" class="trends-drawer-close" id="trendsDrawerClose" aria-label="Close Navigation Menu"></button>
+            </div>
+            <ul class="trends-drawer-nav">
+                <li class="trends-drawer-item"><a class="trends-drawer-link active-link" href="index.html">Home</a></li>
+                <li class="trends-drawer-item"><a class="trends-drawer-link" href="about.html">About Us</a></li>
+                <li class="trends-drawer-item">
+                    <div class="trends-drawer-row">
+                        <a class="trends-drawer-link" href="services.html">Services</a>
+                        <button type="button" class="trends-collapse-btn" id="trendsServicesCollapseBtn" aria-label="Toggle Services Submenu" aria-expanded="false">+</button>
+                    </div>
+                    <div class="trends-drawer-collapse" id="trendsServicesSublist">
+                        <ul class="trends-drawer-sublist">
+                            <li><a href="services.html#commercial-construction">Commercial Construction</a></li>
+                            <li><a href="services.html#residential-construction">Residential Construction</a></li>
+                            <li><a href="services.html#architectural-services">Architectural Services</a></li>
+                            <li><a href="services.html#interior-design">Interior Design</a></li>
+                            <li><a href="services.html#renovation">Renovation</a></li>
+                            <li><a href="services.html#landscaping">Landscaping &amp; Exterior Design</a></li>
+                            <li><a href="services.html#aluminum-fabrication">Aluminum Fabrication</a></li>
+                            <li><a href="services.html#3d-rendering">3D Rendering</a></li>
+                            <li><a href="services.html#turnkey-projects">Turnkey Projects</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="trends-drawer-item"><a class="trends-drawer-link" href="projects.html">Projects</a></li>
+                <li class="trends-drawer-item"><a class="trends-drawer-link" href="blog.html">Blog</a></li>
+                <li class="trends-drawer-item"><a class="trends-drawer-link" href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="trends-drawer-footer">
+            <div class="trends-drawer-meta">
+                <a href="tel:+94772001988">+94 772 001 988</a>
+                <a href="mailto:info@trendslk.com">info@trendslk.com</a>
+                <span>114 Dehiwala Rd, Boralesgamuwa</span>
+            </div>
+            <a href="contact.html" class="trends-drawer-cta">Get A Quote</a>
+        </div>
+    </aside>
+    <!-- Glassy Collapsible Side Navigation Drawer End -->
      
     <!-- Hero Section Start -->
     <div class="hero hero-video-layout dark-section">
@@ -333,141 +355,105 @@
     </div>
     <!-- About Us Section End -->
 
-    <!-- Our Services Section Start -->
-    <div class="our-services dark-section">
-        <div class="container">
-            <div class="row section-row align-items-center">
-                <div class="col-xl-6">
-                    <!-- Section Title Start -->
-                    <div class="section-title">
-                        <span class="section-sub-title wow fadeInUp">Our Services</span>
-                        <h2 class="text-anime-style-3" data-cursor="-opaque">What we offer</h2>
-                    </div>
-                    <!-- Section Title End -->
+    <!-- Our Services Section Start (Full-Screen Scroll-Animated Showcase) -->
+    <section class="trends-services-showcase" id="servicesShowcase" aria-label="Our Services">
+        <div class="trends-services-stage">
+            <article class="trends-service-slide">
+                <div class="trends-service-bg" style="background-image: url('images/project-1.jpg');"></div>
+                <div class="trends-service-scrim"></div>
+                <div class="trends-service-content">
+                    <span class="trends-service-eyebrow">Commercial</span>
+                    <h2 class="trends-service-title">Commercial Construction</h2>
+                    <p class="trends-service-desc">Comprehensive commercial builds, extensions and structural engineering across Sri Lanka.</p>
+                    <a href="services.html#commercial-construction" class="trends-service-cta">Explore</a>
                 </div>
+            </article>
 
-                <div class="col-xl-6">
-                    <!-- Section Contnet Button Start -->
-                    <div class="section-content-btn">
-                        <!-- Section Title Contnet Start -->
-                        <div class="section-title-content wow fadeInUp" data-wow-delay="0.2s">
-                            <p>Have a new project that needs specialist help? As a top construction company in Sri Lanka, here are some of the services we offer.</p>
-                        </div>
-                        <!-- Section Title Contnet End -->
-                        
-                        <!-- Section Button Start -->
-                        <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
-                            <a href="services.html" class="readmore-btn">View More Services</a>
-                        </div>
-                        <!-- Section Button End -->
-                    </div>
-                    <!-- Section Contnet Button End -->
+            <article class="trends-service-slide">
+                <div class="trends-service-bg" style="background-image: url('images/project-6.jpg');"></div>
+                <div class="trends-service-scrim"></div>
+                <div class="trends-service-content">
+                    <span class="trends-service-eyebrow">Residential</span>
+                    <h2 class="trends-service-title">Residential Construction</h2>
+                    <p class="trends-service-desc">Custom luxury homes and large-scale residential developments crafted for modern living.</p>
+                    <a href="services.html#residential-construction" class="trends-service-cta">Explore</a>
                 </div>
-            </div>
+            </article>
 
-            <div class="row">
-                <div class="col-xl-3 col-md-6">
-                    <!-- Service Item Start -->
-                    <div class="service-item wow fadeInUp">
-                        <!-- Service Item Image Start -->
-                        <div class="service-item-image">
-                             <a href="services.html#commercial-construction" data-cursor-text="View">
-                                <figure class="image-anime">
-                                    <img src="images/service-image-1.jpg" alt="">
-                                </figure>
-                            </a>   
-                        </div>
-                        <!-- Service Item Image End -->
-
-                        <!-- Service Item Contnet Start -->
-                        <div class="service-item-content">
-                            <h2><a href="services.html#commercial-construction">Commercial Construction</a></h2>
-                            <p>Comprehensive commercial construction in Sri Lanka, specializing in new builds, extensions and additions to existing structures.</p>
-                        </div>
-                        <!-- Service Item Contnet End -->
-                    </div>
-                    <!-- Service Item End -->
+            <article class="trends-service-slide">
+                <div class="trends-service-bg" style="background-image: url('images/project-2.jpg');"></div>
+                <div class="trends-service-scrim"></div>
+                <div class="trends-service-content">
+                    <span class="trends-service-eyebrow">Architecture</span>
+                    <h2 class="trends-service-title">Architectural Services</h2>
+                    <p class="trends-service-desc">Modern, seamless architectural designs blending light, materials, color and spatial harmony.</p>
+                    <a href="services.html#architectural-services" class="trends-service-cta">Explore</a>
                 </div>
+            </article>
 
-                <div class="col-xl-3 col-md-6">
-                    <!-- Service Item Start -->
-                    <div class="service-item wow fadeInUp" data-wow-delay="0.2s">
-                        <!-- Service Item Image Start -->
-                        <div class="service-item-image">
-                             <a href="services.html#residential-construction" data-cursor-text="View">
-                                <figure class="image-anime">
-                                    <img src="images/service-image-2.jpg" alt="">
-                                </figure>
-                            </a>
-                        </div>
-                        <!-- Service Item Image End -->
-
-                        <!-- Service Item Contnet Start -->
-                        <div class="service-item-content">
-                            <h2><a href="services.html#residential-construction">Residential Construction</a></h2>
-                            <p>Everything from custom home builds to large-scale residential projects, with tailored solutions for every type of dwelling.</p>
-                        </div>
-                        <!-- Service Item Contnet End -->
-                    </div>
-                    <!-- Service Item 2 End -->
+            <article class="trends-service-slide">
+                <div class="trends-service-bg" style="background-image: url('images/service-image-3.jpg');"></div>
+                <div class="trends-service-scrim"></div>
+                <div class="trends-service-content">
+                    <span class="trends-service-eyebrow">Interiors</span>
+                    <h2 class="trends-service-title">Interior Design</h2>
+                    <p class="trends-service-desc">Refined interior environments finished with bespoke detailing, warmth and precision.</p>
+                    <a href="services.html#interior-design" class="trends-service-cta">Explore</a>
                 </div>
+            </article>
 
-                <div class="col-xl-3 col-md-6">
-                    <!-- Service Item 3 Start -->
-                    <div class="service-item wow fadeInUp" data-wow-delay="0.4s">
-                        <!-- Service Item Image Start -->
-                        <div class="service-item-image">
-                             <a href="services.html#landscaping" data-cursor-text="View">
-                                <figure class="image-anime">
-                                    <img src="images/service-image-3.jpg" alt="">
-                                </figure>
-                            </a>
-                        </div>
-                        <!-- Service Item Image End -->
-
-                        <!-- Service Item Contnet Start -->
-                        <div class="service-item-content">
-                            <h2><a href="services.html#landscaping">Landscape &amp; Exterior Design</a></h2>
-                            <p>Creative, customized landscaping and exterior designing services, because the exterior is as important as the interior.</p>
-                        </div>
-                        <!-- Service Item Contnet End -->
-                    </div>
-                    <!-- Service Item 3 End -->
+            <article class="trends-service-slide">
+                <div class="trends-service-bg" style="background-image: url('images/service-image-5.jpg');"></div>
+                <div class="trends-service-scrim"></div>
+                <div class="trends-service-content">
+                    <span class="trends-service-eyebrow">Restoration</span>
+                    <h2 class="trends-service-title">Renovation &amp; Rebuilds</h2>
+                    <p class="trends-service-desc">Expert restorations, structural upgrades, carpentry, masonry and precision finishes.</p>
+                    <a href="services.html#renovation" class="trends-service-cta">Explore</a>
                 </div>
+            </article>
 
-                <div class="col-xl-3 col-md-6">
-                    <!-- Service Item 4 Start -->
-                    <div class="service-item wow fadeInUp" data-wow-delay="0.6s">
-                        <!-- Service Item Image Start -->
-                        <div class="service-item-image">
-                             <a href="services.html#architectural-services" data-cursor-text="View">
-                                <figure class="image-anime">
-                                    <img src="images/service-image-4.jpg" alt="">
-                                </figure>
-                            </a>
-                        </div>
-                        <!-- Service Item Image End -->
-
-                        <!-- Service Item Contnet Start -->
-                        <div class="service-item-content">
-                            <h2><a href="services.html#architectural-services">Architectural Services</a></h2>
-                            <p>Modern, seamless and visually striking architectural designs for residential and commercial projects.</p>
-                        </div>
-                        <!-- Service Item Contnet End -->
-                    </div>
-                    <!-- Service Item 4 End -->
+            <article class="trends-service-slide">
+                <div class="trends-service-bg" style="background-image: url('images/project-8.jpg');"></div>
+                <div class="trends-service-scrim"></div>
+                <div class="trends-service-content">
+                    <span class="trends-service-eyebrow">Exterior</span>
+                    <h2 class="trends-service-title">Landscape &amp; Exterior Design</h2>
+                    <p class="trends-service-desc">Customized landscaping and exterior architecture designed to elevate every structure.</p>
+                    <a href="services.html#landscaping" class="trends-service-cta">Explore</a>
                 </div>
+            </article>
 
-                <div class="col-lg-12">
-                    <!-- Section Footer Text Start -->
-                    <div class="section-footer-text  wow fadeInUp" data-wow-delay="0.4s">
-                        <p><span>Free</span>Start Your Construction Journey Today. - <a href="contact.html">Request a Quote.</a></p>
-                    </div>
-                    <!-- Section Footer Text End -->
+            <article class="trends-service-slide">
+                <div class="trends-service-bg" style="background-image: url('images/service-image-1.jpg');"></div>
+                <div class="trends-service-scrim"></div>
+                <div class="trends-service-content">
+                    <span class="trends-service-eyebrow">Turnkey &amp; Fabrication</span>
+                    <h2 class="trends-service-title">Aluminum &amp; Turnkey Projects</h2>
+                    <p class="trends-service-desc">Precision aluminum fabrication, 3D visualization and complete end-to-end project delivery.</p>
+                    <a href="services.html#turnkey-projects" class="trends-service-cta">Explore</a>
                 </div>
+            </article>
+
+            <!-- Right-side Vertical Scroll Indicator -->
+            <div class="trends-services-rail" aria-label="Service slide navigation">
+                <button type="button" class="trends-rail-btn" data-dir="prev" aria-label="Previous Service">
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                        <path d="M1 6.5L6 1.5L11 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="trends-rail-track">
+                    <div class="trends-rail-thumb"></div>
+                </div>
+                <button type="button" class="trends-rail-btn" data-dir="next" aria-label="Next Service">
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                        <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <span class="trends-rail-counter">01 / 07</span>
             </div>
         </div>
-    </div>
+    </section>
     <!-- Our Services Section End -->
 
     <!-- Why Choose Us Section Start -->
@@ -1400,7 +1386,7 @@ Our Dedication
                             <form id="newslettersForm" action="#" method="POST">
                                 <div class="form-group">
                                     <input type="email" name="mail" class="form-control" id="mail" placeholder="Enter Email Address*" required>
-                                    <button type="submit" class="newsletter-btn"><img src="images/arrow-white.svg" alt=""></button>
+                                    <button type="submit" class="newsletter-btn">Send</button>
                                 </div>
                             </form>
                         </div>
